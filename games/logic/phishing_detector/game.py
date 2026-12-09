@@ -1,6 +1,6 @@
 import random
 
-AUTHOR = "Yugo206"
+AUTHOR = "jay23606"
 
 # Each entry: (email text, True if phishing / False if legitimate)
 EMAILS = [
@@ -19,7 +19,11 @@ EMAILS = [
 
 def get_answer(prompt):
     while True:
-        answer = input(prompt).strip().lower()
+        try:
+            answer = input(prompt).strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            raise SystemExit(0)
         if answer in ("p", "phishing"):
             return True
         if answer in ("l", "legit", "legitimate"):
