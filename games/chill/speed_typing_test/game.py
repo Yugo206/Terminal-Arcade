@@ -42,6 +42,10 @@ def run():
     typed = input()
     elapsed = time.perf_counter() - start
 
+    if not typed.strip():
+        print("Nothing typed. Try again when you're ready.")
+        return
+
     wpm = len(typed) / 5 * 60 / elapsed if elapsed > 0 else 0
     print(f"Time: {elapsed:.2f} seconds")
     print(f"Speed: {wpm:.1f} WPM")
